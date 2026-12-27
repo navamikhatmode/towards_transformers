@@ -176,6 +176,7 @@ for sentence in data.split('\n'):
 max_len = max([len(x) for x in (input_sequences)])
 
 from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.utils import to_categorical
 
 padded_input_sequences = pad_sequences(input_sequences, maxlen = max_len, padding = 'pre')
 
@@ -183,16 +184,15 @@ X = padded_input_sequences[:, :-1]
 
 y = padded_input_sequences[:, -1]
 
-from tensorflow.keras.utils import to_categorical
 y = to_categorical(y, num_classes = 601)
 
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, LSTM, Dense
-
 import keras
-
 from keras import layers
+import numpy as np
 
+#ARCHITECTURE
 model = keras.Sequential([
     keras.Input(shape = (max_len-1,)),
     keras.layers.Embedding(input_dim = 601, output_dim = 100),
@@ -205,9 +205,6 @@ model.compile(loss = 'categorical_crossentropy', optimizer = 'adam', metrics = [
 model.summary()
 
 model.fit(X,y,epochs = 50)
-
-import numpy as np
-
 # Model Testing on a sample word
 text = "navami"
 #tokenize
